@@ -15,7 +15,7 @@ const mockUserInput: DailyMissionsInput = {
     vitality: 15,
     charisma: 10,
     intelligence: 8,
-    completedMissions: ["Run 1km"],
+    completedMissions: ["Correr 1km"],
   },
 };
 

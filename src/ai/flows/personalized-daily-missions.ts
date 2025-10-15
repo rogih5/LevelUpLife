@@ -37,10 +37,10 @@ export type DailyMissionsInput = z.infer<typeof DailyMissionsInputSchema>;
 const DailyMissionsOutputSchema = z.object({
   mandatoryMission: z
     .string()
-    .describe('A mandatory daily mission tailored to the user profile.'),
+    .describe('Uma missão diária obrigatória adaptada ao perfil do usuário.'),
   optionalMissions: z
     .array(z.string())
-    .describe('A list of optional daily missions tailored to the user profile.'),
+    .describe('Uma lista de missões diárias opcionais adaptadas ao perfil do usuário.'),
 });
 export type DailyMissionsOutput = z.infer<typeof DailyMissionsOutputSchema>;
 
@@ -54,34 +54,35 @@ const dailyMissionsPrompt = ai.definePrompt({
   name: 'dailyMissionsPrompt',
   input: {schema: DailyMissionsInputSchema},
   output: {schema: DailyMissionsOutputSchema},
-  prompt: `You are an AI mission generator that creates daily missions tailored to a user's profile.
+  prompt: `Você é um gerador de missões de IA que cria missões diárias personalizadas para o perfil de um usuário.
 
-  The user profile includes their archetype, preferences, and progress.
+  O perfil do usuário inclui seu arquétipo, preferências e progresso.
 
-  Archetype: {{{userProfile.archetype}}}
-  Indoor/Outdoor Preference: {{{userProfile.indoorVsOutdoorPreference}}}
-  Fitness Focus: {{#if userProfile.fitnessFocus}}Yes{{else}}No{{/if}}
-  Mindfulness Focus: {{#if userProfile.mindfulnessFocus}}Yes{{else}}No{{/if}}
-  Level: {{{userProfile.level}}}
-  Strength: {{{userProfile.strength}}}
-  Vitality: {{{userProfile.vitality}}}
-  Charisma: {{{userProfile.charisma}}}
-  Intelligence: {{{userProfile.intelligence}}}
-  Completed Missions: {{#each userProfile.completedMissions}}{{{this}}}, {{/each}}
+  Arquétipo: {{{userProfile.archetype}}}
+  Preferência Indoor/Outdoor: {{{userProfile.indoorVsOutdoorPreference}}}
+  Foco em Fitness: {{#if userProfile.fitnessFocus}}Sim{{else}}Não{{/if}}
+  Foco em Mindfulness: {{#if userProfile.mindfulnessFocus}}Sim{{else}}Não{{/if}}
+  Nível: {{{userProfile.level}}}
+  Força: {{{userProfile.strength}}}
+  Vitalidade: {{{userProfile.vitality}}}
+  Carisma: {{{userProfile.charisma}}}
+  Inteligência: {{{userProfile.intelligence}}}
+  Missões Concluídas: {{#each userProfile.completedMissions}}{{{this}}}, {{/each}}
 
-  Generate one mandatory mission and three optional missions based on this user profile.
-  Ensure that the missions are engaging and help the user level up in real life.
-  The response should be a JSON object with the mandatoryMission and optionalMissions fields.
-  Do not create missions the user has completed before.
-  Ensure the difficulty of missions increases with user level and attributes. For example, a level 1 user should not have a mission that requires them to run a marathon.
+  Gere uma missão obrigatória e três missões opcionais com base neste perfil de usuário.
+  Certifique-se de que as missões sejam envolventes e ajudem o usuário a subir de nível na vida real.
+  A resposta deve ser um objeto JSON com os campos mandatoryMission e optionalMissions.
+  Não crie missões que o usuário já tenha concluído.
+  Garanta que a dificuldade das missões aumente com o nível e os atributos do usuário. Por exemplo, um usuário de nível 1 não deve ter uma missão que exija que ele corra uma maratona.
+  O resultado deve estar no formato JSON em português.
 
-  Here's an example output:
+  Aqui está um exemplo de saída:
   {
-    "mandatoryMission": "Complete a 30-minute workout.",
+    "mandatoryMission": "Complete um treino de 30 minutos.",
     "optionalMissions": [
-      "Meditate for 15 minutes.",
-      "Read for 30 minutes.",
-      "Practice a skill for 1 hour.",
+      "Medite por 15 minutos.",
+      "Leia por 30 minutos.",
+      "Pratique uma habilidade por 1 hora.",
     ],
   }`,
 });

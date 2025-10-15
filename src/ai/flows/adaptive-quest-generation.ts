@@ -20,11 +20,11 @@ const AdaptiveQuestInputSchema = z.object({
 export type AdaptiveQuestInput = z.infer<typeof AdaptiveQuestInputSchema>;
 
 const AdaptiveQuestOutputSchema = z.object({
-  questName: z.string().describe('The name of the generated quest.'),
-  questDescription: z.string().describe('A description of the generated quest.'),
-  difficulty: z.string().describe('The difficulty level of the quest (e.g., Easy, Medium, Hard).'),
-  reward: z.string().describe('The reward for completing the quest (e.g., +30 EXP).'),
-  attributeFocus: z.string().describe('The attribute the quest focuses on (e.g., Strength, Vitality, Charisma).'),
+  questName: z.string().describe('O nome da missão gerada.'),
+  questDescription: z.string().describe('A descrição da missão gerada.'),
+  difficulty: z.string().describe('O nível de dificuldade da missão (ex: Fácil, Médio, Difícil).'),
+  reward: z.string().describe('A recompensa por completar a missão (ex: +30 EXP).'),
+  attributeFocus: z.string().describe('O atributo no qual a missão se foca (ex: Força, Vitalidade, Carisma).'),
 });
 export type AdaptiveQuestOutput = z.infer<typeof AdaptiveQuestOutputSchema>;
 
@@ -36,20 +36,20 @@ const adaptiveQuestPrompt = ai.definePrompt({
   name: 'adaptiveQuestPrompt',
   input: {schema: AdaptiveQuestInputSchema},
   output: {schema: AdaptiveQuestOutputSchema},
-  prompt: `You are an AI quest generator for a gamified life improvement app. Generate a quest tailored to the user's level, preferences, and focus attribute.
+  prompt: `Você é um gerador de missões de IA para um aplicativo de gamificação de melhoria de vida. Gere uma missão adaptada ao nível, preferências e atributo de foco do usuário.
 
-User Level: {{{userLevel}}}
-User Preferences: {{{userPreferences}}}
-User Completion Rate: {{{completionRate}}}
-Attribute Focus: {{{attributeFocus}}}
+Nível do Usuário: {{{userLevel}}}
+Preferências do Usuário: {{{userPreferences}}}
+Taxa de Conclusão do Usuário: {{{completionRate}}}
+Foco do Atributo: {{{attributeFocus}}}
 
-Consider the user's preferences and completion rate to adjust the quest's difficulty and focus. If the completion rate is low, create a quest that is easier. If the completion rate is high, generate a quest that is more challenging.
+Considere as preferências do usuário e a taxa de conclusão para ajustar a dificuldade e o foco da missão. Se a taxa de conclusão for baixa, crie uma missão mais fácil. Se a taxa de conclusão for alta, gere uma missão mais desafiadora.
 
-Ensure the quest aligns with the specified attribute focus. Focus on making quests that helps users improve themselves.
+Garanta que a missão esteja alinhada com o foco do atributo especificado. Concentre-se em criar missões que ajudem os usuários a se aprimorarem.
 
-Quest should be fun, engaging, and appropriate for the user's level.
+A missão deve ser divertida, envolvente e apropriada para o nível do usuário.
 
-Output should be in JSON format.
+O resultado deve estar no formato JSON em português.
 `,config: {
     safetySettings: [
       {
