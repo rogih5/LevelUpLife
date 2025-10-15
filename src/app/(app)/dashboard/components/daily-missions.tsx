@@ -23,7 +23,7 @@ function MissionCard({ title, description, isMandatory }: { title: string; descr
   return (
     <Card className="bg-card/80 border-l-4 border-primary shadow-lg transition-transform hover:scale-[1.02]">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-lg">
+        <CardTitle as="h2" className="flex items-center gap-2 text-lg">
           {isMandatory ? <Swords className="text-primary" /> : <Star className="text-yellow-400" />}
           [{isMandatory ? "OBRIGATÓRIO" : "OPCIONAL"}] {title}
         </CardTitle>

@@ -41,7 +41,7 @@ export default async function ActiveQuest() {
       <h2 className="text-xl font-bold mb-4 text-primary font-headline">Quest Ativa</h2>
       <Card className="bg-card/80 border-l-4 border-yellow-400 shadow-lg transition-transform hover:scale-[1.02]">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-yellow-400">
+          <CardTitle as="h2" className="flex items-center gap-2 text-yellow-400">
             <Dice5 />
             {quest.questName} - Rank {quest.difficulty.charAt(0)}
           </CardTitle>
