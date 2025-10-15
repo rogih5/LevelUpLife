@@ -17,12 +17,24 @@ export default async function ActiveQuest() {
         console.error("Failed to generate adaptive quest:", error);
         return (
              <Card className="bg-destructive/20 border-l-4 border-destructive p-4">
-                <CardTitle>Erro ao Carregar Quest</CardTitle>
-                <CardDescription>Não foi possível gerar sua quest. Tente novamente mais tarde.</CardDescription>
+                <CardHeader>
+                    <CardTitle>Erro ao Carregar Quest</CardTitle>
+                    <CardDescription>Não foi possível gerar sua quest no momento. Tente novamente mais tarde.</CardDescription>
+                </CardHeader>
             </Card>
         );
     }
     
+    if (!quest) {
+        return (
+            <Card className="bg-destructive/20 border-l-4 border-destructive p-4">
+               <CardHeader>
+                   <CardTitle>Erro ao Carregar Quest</CardTitle>
+                   <CardDescription>Não foi possível gerar sua quest no momento. Tente novamente mais tarde.</CardDescription>
+               </CardHeader>
+           </Card>
+       );
+    }
 
   return (
     <div>

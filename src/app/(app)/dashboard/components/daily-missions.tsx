@@ -49,8 +49,21 @@ export default async function DailyMissions() {
         console.error("Failed to generate daily missions:", error);
         return (
             <Card className="bg-destructive/20 border-l-4 border-destructive p-4">
-                <CardTitle>Erro ao Carregar Missões</CardTitle>
-                <CardDescription>Não foi possível gerar suas missões diárias. Tente novamente mais tarde.</CardDescription>
+                <CardHeader>
+                    <CardTitle>Erro ao Carregar Missões</CardTitle>
+                    <CardDescription>Não foi possível gerar suas missões diárias no momento. Tente novamente mais tarde.</CardDescription>
+                </CardHeader>
+            </Card>
+        );
+    }
+
+    if (!missions) {
+        return (
+            <Card className="bg-destructive/20 border-l-4 border-destructive p-4">
+                <CardHeader>
+                    <CardTitle>Erro ao Carregar Missões</CardTitle>
+                    <CardDescription>Não foi possível gerar suas missões diárias no momento. Tente novamente mais tarde.</CardDescription>
+                </CardHeader>
             </Card>
         );
     }
